@@ -6,7 +6,7 @@ This repository owns reusable Vue components, visual primitives, and generic UI 
 
 ## Source map and contracts
 
-`packages/` contains the UI primitives and UI kit; `packages/ui-kit/src/file-uploader/index.ts` is the package entry point named by the repository audit. `docs/` documents usage and `scripts/public-ui/` verifies the packed public surface. Preserve public exports and avoid application-specific workflow logic.
+`packages/` contains `@global-torque/ui-primitives` and `@global-torque/ui-kit`; each package defines explicit named subpath exports in its own `package.json`, and neither defines a package-root (`.`) export. `packages/ui-kit/src/file-uploader/index.ts` backs only the `./file-uploader` subpath, not a package-wide entry. `docs/` documents usage and `scripts/public-ui/` verifies the packed public surface. Preserve public exports and avoid application-specific workflow logic.
 
 ## Verification
 
