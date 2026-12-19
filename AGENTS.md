@@ -8,6 +8,10 @@ This repository owns reusable Vue components, visual primitives, and generic UI 
 
 Before planning, implementation, testing, or review of relevant work, load and apply matching skills in your own session: `open-source-quality-steward` for package or public API work, `vue-core` for Vue components, `vue-testing` for Vue tests, and `playwright` for browser checks.
 
+## Framework and technical-review evidence
+
+For Vue component or build behavior, read focused framework or library docs for the version resolved by the affected package. Check that package's `package.json` and `pnpm-lock.yaml`; distinguish its Vue peer range from its resolved development version. When a compatibility claim crosses a package boundary, also inspect the consuming app's resolved Vue version. Every technical role, including architecture and technical reviewers, follows the workspace [Framework documentation and skill evidence](../AGENTS.md#framework-documentation-and-skill-evidence) rule in its own session and records actual skill IDs, exact references and pins, and the concrete constraint or reuse decision each informed. Missing required evidence makes a technical review inconclusive under workspace [Technical review evidence](../AGENTS.md#technical-review-evidence).
+
 ## Source map and contracts
 
 `packages/` contains `@global-torque/ui-primitives` and `@global-torque/ui-kit`; each package defines explicit named subpath exports in its own `package.json`, and neither defines a package-root (`.`) export. `packages/ui-kit/src/file-uploader/index.ts` backs only the `./file-uploader` subpath, not a package-wide entry. `docs/` documents usage and `scripts/public-ui/` verifies the packed public surface. Preserve public exports and avoid application-specific workflow logic.
